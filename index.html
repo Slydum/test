@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yuri Premiums</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1E9; --panel:#FFFFFF; --panel-soft:#FBF7F0;
+  --line:#E9DFCF; --line-strong:#D8CBB2;
+  --ink:#2A231B; --sub:#93876F;
+  --accent:#8A5A33; --accent-soft:#F2E8DA;
+  --ok:#5E7A54; --ok-soft:#EDF1E9;
+  --warn:#A9761F; --warn-soft:#F7EEDC;
+  --danger:#A6493F; --danger-soft:#F6E7E4;
+  --info:#4E6E8E; --info-soft:#E8EEF3;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(42,35,27,.05),0 8px 24px -12px rgba(42,35,27,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Karla',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px}
+.mono{font-family:'Spline Sans Mono',monospace}
+[hidden]{display:none!important}
+
+/* ---------- login ---------- */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:40px 36px;max-width:400px;width:100%;text-align:center}
+.brand{font-family:'Marcellus',serif;font-size:29px;letter-spacing:.08em}
+.brand .dot{color:var(--accent)}
+.login-sub{color:var(--sub);font-size:13.5px;margin:6px 0 26px}
+.role-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.role-btn{border:1.5px solid var(--line-strong);background:var(--panel-soft);border-radius:14px;padding:16px 10px;font-weight:700;color:var(--sub)}
+.role-btn .r-title{font-size:15px;color:var(--ink)}
+.role-btn .r-desc{font-size:11.5px;font-weight:500;margin-top:2px}
+.role-btn.sel{border-color:var(--accent);background:var(--accent-soft)}
+.role-btn.sel .r-title{color:var(--accent)}
+.login-card input{width:100%;border:1px solid var(--line-strong);border-radius:12px;padding:11px 14px;background:var(--panel-soft);text-align:center;font-family:'Spline Sans Mono',monospace;letter-spacing:.3em}
+.login-err{color:var(--danger);font-size:13px;margin-top:10px;min-height:18px}
+
+/* ---------- header ---------- */
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:40}
+.header-inner{max-width:1160px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.wordmark{font-family:'Marcellus',serif;font-size:19px;letter-spacing:.07em}
+.wordmark .dot{color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--accent-soft);border-radius:999px;padding:4px;flex-wrap:wrap}
+.tab{border:none;background:transparent;border-radius:999px;padding:7px 14px;font-weight:600;color:var(--sub);font-size:13.5px;position:relative}
+.tab.active{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.tab .pill{position:absolute;top:-4px;right:-2px;background:var(--danger);color:#fff;font-size:10px;font-weight:800;border-radius:999px;min-width:16px;height:16px;line-height:16px;padding:0 4px}
+.header-spacer{flex:1}
+.who{font-size:12.5px;color:var(--sub)}
+.who b{color:var(--ink)}
+.storage-badge{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--panel-soft)}
+.btn{border:none;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;background:var(--ink);color:#fff;transition:transform .12s,opacity .12s}
+.btn:hover{opacity:.9}.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn.small{padding:6px 13px;font-size:13px}
+.btn.accent{background:var(--accent)}
+.btn.danger{background:var(--danger)}
+.btn:focus-visible,.tab:focus-visible,.role-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+main{max-width:1160px;margin:0 auto;padding:24px 24px 90px}
+
+/* ---------- alerts ---------- */
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:22px}
+.alert-card{border-radius:var(--radius);padding:14px 16px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.alert-card.hot{border-color:#E5C4BE;background:var(--danger-soft)}
+.alert-card.soon{border-color:#E9D6AE;background:var(--warn-soft)}
+.alert-card.pend{border-color:#C9D6E2;background:var(--info-soft)}
+.alert-card h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin-bottom:8px}
+.alert-card.hot h4{color:var(--danger)} .alert-card.soon h4{color:var(--warn)} .alert-card.pend h4{color:var(--info)}
+.alert-item{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:3px 0}
+.alert-item .sw{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.alert-item .tail{margin-left:auto;color:var(--sub);font-size:12px;font-family:'Spline Sans Mono',monospace}
+.alert-none{color:var(--sub);font-size:13px}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:24px}
+.stat{background:var(--panel);padding:15px 18px}
+.stat .label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:700}
+.stat .value{font-family:'Spline Sans Mono',monospace;font-size:22px;font-weight:600;margin-top:3px}
+.stat .value.ok{color:var(--ok)} .stat .value.bad{color:var(--danger)}
+.stat .hint{font-size:11.5px;color:var(--sub)}
+
+.section-head{display:flex;align-items:center;gap:12px;margin:20px 0 14px;flex-wrap:wrap}
+.section-head:first-child{margin-top:4px}
+.section-head h2{font-family:'Marcellus',serif;font-size:20px;font-weight:400;letter-spacing:.03em}
+.section-head .count{font-size:13px;color:var(--sub)}
+.filters{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.chipf{border:1px solid var(--line-strong);background:var(--panel);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;color:var(--sub)}
+.chipf.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.search{border:1px solid var(--line-strong);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13.5px;min-width:190px}
+.search:focus{outline:2px solid var(--accent)}
+
+/* ---------- profile rows ---------- */
+.plist{display:flex;flex-direction:column;gap:10px}
+.prow{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;overflow:hidden}
+.prow .spine{width:6px;flex:0 0 6px}
+.prow-body{flex:1;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.p-main{min-width:180px}
+.p-main .cust{font-weight:700;font-size:15.5px}
+.p-main .svc{font-size:12.5px;color:var(--sub)}
+.p-cell{font-size:12.5px;color:var(--sub)}
+.p-cell b{display:block;color:var(--ink);font-family:'Spline Sans Mono',monospace;font-size:14px;font-weight:600}
+.badge{font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--danger-soft);color:var(--danger)}
+.badge.info{background:var(--info-soft);color:var(--info)}
+.badge.mut{background:var(--panel-soft);color:var(--sub);border:1px solid var(--line)}
+.badge.risk{background:var(--danger);color:#fff}
+.p-actions{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.icon-btn{border:none;background:transparent;color:var(--sub);font-size:13px;padding:3px 7px;border-radius:6px}
+.icon-btn:hover{background:var(--accent-soft);color:var(--ink)}
+.m-paid{font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;border:none}
+.m-paid.yes{background:var(--ok-soft);color:var(--ok)}
+.m-paid.no{background:var(--warn-soft);color:var(--warn)}
+
+.empty{border:1.5px dashed var(--line-strong);border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--sub)}
+.empty h3{font-family:'Marcellus',serif;font-weight:400;font-size:19px;color:var(--ink);margin-bottom:5px}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex}
+.card .spine{width:6px;flex:0 0 6px}
+.card-body{padding:15px 18px;flex:1;display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;align-items:flex-start;gap:10px}
+.card-top h3{font-family:'Marcellus',serif;font-size:18px;font-weight:400;flex:1}
+.card-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub)}
+.card-meta b{color:var(--ink);font-family:'Spline Sans Mono',monospace;font-weight:600}
+.cred{background:var(--panel-soft);border:1px dashed var(--line-strong);border-radius:10px;padding:8px 12px;font-size:13px}
+.cred .row{display:flex;gap:8px}
+.cred .k{color:var(--sub);min-width:64px}
+.cred .v{font-family:'Spline Sans Mono',monospace;word-break:break-all}
+.seats{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.seat{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong)}
+.seat.filled{border-color:transparent}
+.seat.pending{border-style:dashed;border-color:var(--info)}
+.seats .seat-label{font-size:12px;color:var(--sub);margin-left:4px}
+.card-actions{display:flex;gap:8px;margin-top:auto;padding-top:2px;flex-wrap:wrap}
+.shop-card .price{font-family:'Spline Sans Mono',monospace;font-size:20px;font-weight:600}
+.shop-card .price small{font-size:12px;color:var(--sub);font-weight:400}
+.avail{font-size:12.5px;color:var(--sub)}
+.proof-thumb{max-width:120px;border-radius:8px;border:1px solid var(--line);display:block;margin-top:6px}
+
+/* ---------- money / lists ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:20px}
+.panel h3{font-family:'Marcellus',serif;font-weight:400;font-size:17px;margin-bottom:12px}
+.panel .sub-note{font-size:12px;color:var(--sub);margin-top:8px}
+.chart-wrap{overflow-x:auto}
+.chart-wrap svg{display:block}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--sub);margin-top:8px}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lrow{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13.5px}
+.lrow:last-child{border-bottom:none}
+.lrow .l-main{font-weight:700;min-width:140px}
+.lrow .l-sub{color:var(--sub);font-size:12.5px}
+.lrow .l-amt{font-family:'Spline Sans Mono',monospace;font-weight:600;margin-left:auto}
+.lrow .l-time{color:var(--sub);font-size:12px;font-family:'Spline Sans Mono',monospace}
+
+/* ---------- calendar ---------- */
+.cal-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.cal-head h2{font-family:'Marcellus',serif;font-size:22px;font-weight:400;min-width:190px}
+.cal-nav{display:flex;gap:6px}
+.cal-legend{margin-left:auto;font-size:12px;color:var(--sub);display:flex;gap:14px;align-items:center}
+.cal-legend .lg{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--accent);margin-right:5px;vertical-align:-1px}
+.cal-legend .lg.outline{background:transparent;border:1.5px dashed var(--sub)}
+.cal{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--line);display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+.cal .dow{background:var(--panel-soft);padding:8px 10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);text-align:right}
+.cal .day{background:var(--panel);min-height:96px;padding:6px 8px}
+.cal .day.dim{background:var(--panel-soft)}
+.cal .day .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--sub);text-align:right;display:block}
+.cal .day.today .num{color:#fff;background:var(--accent);border-radius:999px;width:22px;height:22px;line-height:22px;text-align:center;margin-left:auto}
+.cal-chip{display:block;width:100%;text-align:left;border:none;border-radius:6px;padding:3px 7px;margin-top:4px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-chip.acct{background:transparent!important;border:1.5px dashed var(--line-strong);color:var(--sub)}
+.cal-chip small{font-weight:400;opacity:.85}
+@media (max-width:640px){.cal .day{min-height:64px;padding:4px}.cal-chip{font-size:0;padding:0;height:8px}}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(42,35,27,.38);z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--panel);border-radius:18px;max-width:520px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 24px 64px -16px rgba(42,35,27,.35);padding:26px}
+.modal h2{font-family:'Marcellus',serif;font-weight:400;font-size:21px;margin-bottom:16px}
+.modal h2 .sub{font-size:13px;color:var(--sub);font-family:'Karla',sans-serif}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:9px 12px;background:var(--panel-soft);color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch-btn{width:28px;height:28px;border-radius:8px;border:2px solid transparent}
+.swatch-btn.sel{border-color:var(--ink)}
+.check-row{display:flex;align-items:center;gap:8px}
+.check-row input{width:auto}
+.check-row label{margin:0;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--ink)}
+.note{font-size:12.5px;color:var(--sub);background:var(--panel-soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:13px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.proof-view img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;z-index:99;box-shadow:var(--shadow);animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="login-wrap" id="loginScreen">
+  <div class="login-card">
+    <div class="brand">YURI<span class="dot">·</span>PREMIUMS</div>
+    <p class="login-sub">Premium account management</p>
+    <div class="role-row">
+      <button class="role-btn sel" data-role="admin"><div class="r-title">Admin</div><div class="r-desc">Full access</div></button>
+      <button class="role-btn" data-role="reseller"><div class="r-title">Reseller</div><div class="r-desc">PIN from Yuri</div></button>
+    </div>
+    <input id="pinInput" type="password" inputmode="numeric" placeholder="••••" maxlength="12" aria-label="PIN">
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn accent" style="width:100%" id="loginBtn">Sign in</button>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+<header>
+  <div class="header-inner">
+    <div class="wordmark">YURI<span class="dot">·</span>PREMIUMS</div>
+    <nav class="tabs" id="navTabs" role="tablist"></nav>
+    <div class="header-spacer"></div>
+    <span class="who" id="whoAmI"></span>
+    <span class="storage-badge" id="storageBadge">Local storage</span>
+    <button class="btn ghost small" id="logoutBtn">Log out</button>
+  </div>
+</header>
+<main id="main"></main>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+/* =========================================================
+   CONFIG — change ADMIN_PIN before publishing!
+   Resellers (with their own PINs and commission rates) are
+   managed inside the app: Admin → Manage → Resellers.
+========================================================= */
+const CONFIG = {
+  SUPABASE_URL: "https://vzlhcgusawmpfpkcwyyn.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_wHrB5qMO8XxD4NK044Y1nA_lAUmv3oe",
+  CURRENCY: "₱",
+  ADMIN_PIN: "2468",
+  PAY_GCASH: "0955 741 5489",
+  PAY_MAYA: "0930 255 1619",
+  RISK_DAYS: 5   // overdue this many days = flagged "At risk"
+};
+
+/* ---------------- state ---------------- */
+const TABLES = ["accounts","profiles","payments","resellers","activity","archive"];
+let state = Object.fromEntries(TABLES.map(t=>[t,[]]));
+let role = null;             // 'admin' | 'reseller'
+let me = null;               // reseller record when role==='reseller'
+let view = null;
+let pfilter = "all";
+let searchQ = "";
+let mineQ = "";
+let calCursor = startOfMonth(new Date());
+const PALETTE = ["#8A5A33","#5E7A54","#A6493F","#A9761F","#4E6E8E","#7B5E7A","#3F7A72","#B0483A"];
+const METHODS = ["GCash","Maya","Cash","Other"];
+
+/* ---------------- storage (generic over TABLES) ---------------- */
+const LS_KEY = "yuri-premiums-v3";
+let memoryStore = null;
+
+const localAdapter = {
+  name: "Local storage",
+  async load(){
+    try{ const raw = localStorage.getItem(LS_KEY); if(raw){ const d=JSON.parse(raw); TABLES.forEach(t=>d[t]=d[t]||[]); return d; } }catch(e){}
+    return memoryStore || Object.fromEntries(TABLES.map(t=>[t,[]]));
+  },
+  async persist(){
+    memoryStore = JSON.parse(JSON.stringify(state));
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  },
+  async add(t,row){ row.id = uid(); state[t].push(row); await this.persist(); return row; },
+  async update(t,row){ const i=state[t].findIndex(x=>x.id===row.id); if(i>-1)state[t][i]=row; await this.persist(); },
+  async remove(t,id){ state[t]=state[t].filter(x=>x.id!==id); await this.persist(); }
+};
+
+let supabase = null;
+const supabaseAdapter = {
+  name: "Cloud database",
+  async load(){
+    const results = await Promise.all(TABLES.map(t=>supabase.from(t).select("*").order("created_at")));
+    const out = {};
+    results.forEach((r,i)=>{ if(r.error) throw r.error; out[TABLES[i]] = r.data; });
+    return out;
+  },
+  async add(t,row){ const {data,error}=await supabase.from(t).insert(row).select().single(); if(error)throw error; state[t].push(data); return data; },
+  async update(t,row){ const {id,created_at,...rest}=row; const {error}=await supabase.from(t).update(rest).eq("id",id); if(error)throw error; const i=state[t].findIndex(x=>x.id===id); if(i>-1)state[t][i]=row; },
+  async remove(t,id){ const {error}=await supabase.from(t).delete().eq("id",id); if(error)throw error; state[t]=state[t].filter(x=>x.id!==id); }
+};
+
+let db = localAdapter;
+
+/* cascade delete: removing an account also removes its profiles locally */
+async function deleteAccountCascade(id){
+  await db.remove("accounts", id);
+  const orphans = state.profiles.filter(p=>p.account_id===id);
+  for(const o of orphans){ try{ await db.remove("profiles", o.id); }catch(e){} }
+}
+
+/* ---------------- helpers ---------------- */
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function money(n){ return CONFIG.CURRENCY + Number(n||0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function startOfMonth(d){ return new Date(d.getFullYear(),d.getMonth(),1); }
+function dstr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function todayStr(){ return dstr(new Date()); }
+function parseDate(s){ if(!s)return null; const[y,m,d]=String(s).slice(0,10).split("-").map(Number); return new Date(y,m-1,d); }
+function daysUntil(s){ const d=parseDate(s); if(!d)return null; const t=new Date(); t.setHours(0,0,0,0); return Math.round((d-t)/86400000); }
+function niceDate(s){ const d=parseDate(s); return d?d.toLocaleDateString("en-US",{month:"long",day:"numeric"}):"—"; }
+function monthly(cost,cycle){ return cycle==="yearly"?Number(cost)/12:Number(cost); }
+function bumpCycle(dateStr,cycle){ const d=parseDate(dateStr)||new Date(); if(cycle==="yearly")d.setFullYear(d.getFullYear()+1); else d.setMonth(d.getMonth()+1); return dstr(d); }
+function accountOf(p){ return state.accounts.find(a=>a.id===p.account_id); }
+function seatsOf(accId){ return state.profiles.filter(p=>p.account_id===accId); }
+function actorName(){ return role==="admin" ? "Admin" : (me?me.name:"Reseller"); }
+function isAtRisk(p){ const n=daysUntil(p.due_date); return p.status==="active" && n!==null && n <= -CONFIG.RISK_DAYS; }
+function monthKey(s){ return String(s||"").slice(0,7); }
+function lastMonths(n){
+  const out=[]; const d=new Date(); d.setDate(1);
+  for(let i=n-1;i>=0;i--){ const m=new Date(d.getFullYear(),d.getMonth()-i,1); out.push(dstr(m).slice(0,7)); }
+  return out;
+}
+function monthLabel(k){ const[y,m]=k.split("-").map(Number); return new Date(y,m-1,1).toLocaleDateString("en-US",{month:"short"}); }
+function dueBadge(due){
+  const n=daysUntil(due);
+  if(n===null) return `<span class="badge mut">No date</span>`;
+  if(n<=-CONFIG.RISK_DAYS) return `<span class="badge risk">At risk · ${-n}d late</span>`;
+  if(n<0) return `<span class="badge bad">Overdue ${-n}d</span>`;
+  if(n===0) return `<span class="badge bad">Due today</span>`;
+  if(n<=7) return `<span class="badge warn">Due in ${n}d</span>`;
+  return `<span class="badge ok">Due in ${n}d</span>`;
+}
+function statusBadge(p){
+  if(p.status==="pending") return `<span class="badge info">Pending verification</span>`;
+  if(p.status==="available") return `<span class="badge mut">Available</span>`;
+  return "";
+}
+function toast(msg){
+  document.querySelectorAll(".toast").forEach(t=>t.remove());
+  const t=document.createElement("div"); t.className="toast"; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2400);
+}
+function session(k,v){
+  if(v===undefined){ try{return sessionStorage.getItem(k);}catch(e){return window["__"+k];} }
+  try{ sessionStorage.setItem(k,v); }catch(e){ window["__"+k]=v; }
+}
+function clearSession(){ try{sessionStorage.removeItem("yp-sess");}catch(e){} window["__yp-sess"]=null; }
+async function logAct(action){
+  try{ await db.add("activity",{ at:new Date().toISOString(), actor:actorName(), action }); }catch(e){}
+}
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){}
+    ta.remove(); return ok;
+  }
+}
+
+/* keep an account's available seats in sync with its slot count */
+async function syncSeats(acc){
+  const seats = seatsOf(acc.id);
+  const target = Number(acc.slots||0);
+  if(seats.length < target){
+    for(let i=seats.length;i<target;i++){
+      await db.add("profiles",{ account_id:acc.id, label:"Slot "+(i+1), status:"available",
+        customer:"", contact:"", pin:"", price:Number(acc.seat_price||0), due_date:null, paid:false,
+        claimed_by:"", proof_note:"", proof_image:"", claimed_at:null });
+    }
+  }else if(seats.length > target){
+    const removable = seats.filter(s=>s.status==="available").slice(0, seats.length-target);
+    for(const s of removable) await db.remove("profiles", s.id);
+    if(seats.length - removable.length > target)
+      toast("Some seats are in use — release profiles first to shrink further");
+  }
+}
+
+/* ---------------- navigation ---------------- */
+const NAV = {
+  admin: [ {id:"profiles",label:"Profiles"}, {id:"accounts",label:"Accounts"}, {id:"money",label:"Money"}, {id:"calendar",label:"Calendar"}, {id:"manage",label:"Manage"} ],
+  reseller: [ {id:"shop",label:"Get an account"}, {id:"mine",label:"My accounts"}, {id:"earnings",label:"My earnings"} ]
+};
+function renderNav(){
+  const pend = state.profiles.filter(p=>p.status==="pending").length;
+  document.getElementById("navTabs").innerHTML = NAV[role].map(t=>
+    `<button class="tab ${view===t.id?"active":""}" data-nav="${t.id}">${t.label}${t.id==="profiles"&&pend?`<span class="pill">${pend}</span>`:""}</button>`).join("");
+}
+
+/* ---------------- render root ---------------- */
+function render(){
+  renderNav();
+  document.getElementById("whoAmI").innerHTML = role==="admin" ? `Signed in as <b>Admin</b>` : `Signed in as <b>${esc(me?me.name:"")}</b>`;
+  const main = document.getElementById("main");
+  if(role==="admin"){
+    if(view==="profiles") main.innerHTML = viewAdminProfiles();
+    else if(view==="accounts") main.innerHTML = viewAdminAccounts();
+    else if(view==="money") main.innerHTML = viewMoney();
+    else if(view==="manage") main.innerHTML = viewManage();
+    else { main.innerHTML = viewCalendar(); drawCalendar(); }
+  }else{
+    if(view==="shop") main.innerHTML = viewShop();
+    else if(view==="earnings") main.innerHTML = viewEarnings();
+    else main.innerHTML = viewMine();
+  }
+  const s=document.getElementById("psearch"); if(s) s.value=searchQ;
+  const s2=document.getElementById("msearch"); if(s2) s2.value=mineQ;
+}
+
+/* ---------------- svg bar chart ---------------- */
+/* series: [{name,color,values:[...]}], labels: [...] */
+function barChart(labels, series, height=180){
+  const W = Math.max(340, labels.length*72), H = height, padL=8, padB=22, padT=14;
+  const max = Math.max(1, ...series.flatMap(s=>s.values));
+  const groupW = (W-padL)/labels.length;
+  const barW = Math.min(26, (groupW-16)/series.length);
+  let bars="", axis="";
+  labels.forEach((lb,i)=>{
+    const gx = padL + i*groupW + (groupW - barW*series.length - 4*(series.length-1))/2;
+    series.forEach((s,j)=>{
+      const v = s.values[i]||0;
+      const h = Math.round((H-padB-padT) * v/max);
+      const x = gx + j*(barW+4), y = H-padB-h;
+      bars += `<rect x="${x}" y="${y}" width="${barW}" height="${Math.max(h,1)}" rx="4" fill="${s.color}"><title>${esc(s.name)} ${lb}: ${money(v)}</title></rect>`;
+    });
+    axis += `<text x="${padL+i*groupW+groupW/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="#93876F" font-family="Spline Sans Mono,monospace">${lb}</text>`;
+  });
+  return `<div class="chart-wrap"><svg width="${W}" height="${H}" role="img" aria-label="Monthly chart">${bars}${axis}</svg></div>
+    <div class="legend">${series.map(s=>`<span><span class="sw" style="background:${s.color}"></span>${esc(s.name)}</span>`).join("")}</div>`;
+}
+
+/* ---------------- admin: profiles ---------------- */
+function alertsHTML(){
+  const act = state.profiles.filter(p=>p.status==="active");
+  const withN = act.map(p=>({p,n:daysUntil(p.due_date)})).filter(x=>x.n!==null);
+  const hot = withN.filter(x=>x.n<=0).sort((a,b)=>a.n-b.n);
+  const week = withN.filter(x=>x.n>=1&&x.n<=7).sort((a,b)=>a.n-b.n);
+  const pending = state.profiles.filter(p=>p.status==="pending");
+  const item = ({p,n})=>{
+    const a=accountOf(p);
+    return `<div class="alert-item"><span class="sw" style="background:${esc(a?a.color:"#999")}"></span>
+      <b>${esc(p.customer||p.label)}</b> · ${esc(a?a.name:"?")}${isAtRisk(p)?` <span class="badge risk">at risk</span>`:""}
+      <span class="tail">${n<0?`${-n}d late`:n===0?"today":`in ${n}d`}</span></div>`;
+  };
+  const pitem = p=>{
+    const a=accountOf(p);
+    return `<div class="alert-item"><span class="sw" style="background:${esc(a?a.color:"#999")}"></span>
+      <b>${esc(p.customer||"(no name)")}</b> · ${esc(a?a.name:"?")} — ${esc(p.claimed_by)}
+      <span class="tail"><button class="icon-btn" data-act="review" data-id="${p.id}">review →</button></span></div>`;
+  };
+  return `<div class="alerts">
+    <div class="alert-card hot"><h4>Due today / overdue</h4>${hot.length?hot.map(item).join(""):`<div class="alert-none">Nothing due today 🎉</div>`}</div>
+    <div class="alert-card soon"><h4>Due this week</h4>${week.length?week.map(item).join(""):`<div class="alert-none">Clear for the week</div>`}</div>
+    <div class="alert-card pend"><h4>Waiting for your verification</h4>${pending.length?pending.map(pitem).join(""):`<div class="alert-none">No pending claims</div>`}</div>
+  </div>`;
+}
+
+function statsHTML(){
+  const cost = state.accounts.reduce((a,s)=>a+monthly(s.cost,s.cycle),0);
+  const earned = state.profiles.filter(p=>p.status==="active").reduce((a,p)=>{
+    const acc=accountOf(p); return a+monthly(p.price, acc?acc.cycle:"monthly"); },0);
+  const profit = earned-cost;
+  const seats = state.profiles.length;
+  const used = state.profiles.filter(p=>p.status!=="available").length;
+  const thisMonth = monthKey(todayStr());
+  const collected = state.payments.filter(p=>monthKey(p.date)===thisMonth).reduce((a,p)=>a+Number(p.amount||0),0);
+  return `<div class="stats">
+    <div class="stat"><div class="label">Monthly cost</div><div class="value">${money(cost)}</div><div class="hint">what you pay</div></div>
+    <div class="stat"><div class="label">Expected / mo</div><div class="value">${money(earned)}</div><div class="hint">active profiles</div></div>
+    <div class="stat"><div class="label">Net</div><div class="value ${profit>=0?"ok":"bad"}">${profit>=0?"+":"−"}${money(Math.abs(profit))}</div><div class="hint">${profit>=0?"profit":"shortfall"}</div></div>
+    <div class="stat"><div class="label">Collected</div><div class="value ok">${money(collected)}</div><div class="hint">this month</div></div>
+    <div class="stat"><div class="label">Seats</div><div class="value">${used}<span style="color:var(--sub)">/${seats}</span></div><div class="hint">in use</div></div>
+  </div>`;
+}
+
+function profileMatches(p,q){
+  if(!q) return true;
+  const a=accountOf(p);
+  return [p.customer,p.contact,p.label,p.claimed_by,a?a.name:""].join(" ").toLowerCase().includes(q.toLowerCase());
+}
+
+function viewAdminProfiles(){
+  const filters = [["all","All"],["due","Due ≤ 7d"],["risk","At risk"],["pending","Pending"],["active","Active"],["available","Available"],["unpaid","Unpaid"]];
+  let list = state.profiles.filter(p=>profileMatches(p,searchQ));
+  if(pfilter==="due") list=list.filter(p=>p.status==="active"&&daysUntil(p.due_date)!==null&&daysUntil(p.due_date)<=7);
+  else if(pfilter==="risk") list=list.filter(isAtRisk);
+  else if(pfilter==="pending") list=list.filter(p=>p.status==="pending");
+  else if(pfilter==="active") list=list.filter(p=>p.status==="active");
+  else if(pfilter==="available") list=list.filter(p=>p.status==="available");
+  else if(pfilter==="unpaid") list=list.filter(p=>p.status==="active"&&!p.paid);
+  list.sort((a,b)=>{
+    const rank=s=>s==="pending"?0:s==="active"?1:2;
+    if(rank(a.status)!==rank(b.status)) return rank(a.status)-rank(b.status);
+    return (daysUntil(a.due_date)??9999)-(daysUntil(b.due_date)??9999);
+  });
+  const rows = list.map(p=>{
+    const a=accountOf(p);
+    const isAvail=p.status==="available";
+    return `<div class="prow">
+      <div class="spine" style="background:${esc(a?a.color:"#ccc")}"></div>
+      <div class="prow-body">
+        <div class="p-main">
+          <div class="cust">${isAvail?`<span style="color:var(--sub)">Open seat</span>`:esc(p.customer||"(no name)")}</div>
+          <div class="svc">${esc(a?a.name:"?")} · ${esc(p.label)}${p.claimed_by?` · via ${esc(p.claimed_by)}`:""}${p.contact?` · ${esc(p.contact)}`:""}</div>
+        </div>
+        <div class="p-cell">Price<b>${money(p.price)}</b></div>
+        <div class="p-cell">Due<b>${p.due_date?esc(p.due_date):"—"}</b></div>
+        ${p.status==="active"?dueBadge(p.due_date):statusBadge(p)}
+        <div class="p-actions">
+          ${p.status==="active"?`
+            ${p.paid?`<button class="m-paid yes" data-act="unpay" data-id="${p.id}">Paid</button>`
+                    :`<button class="m-paid no" data-act="logPay" data-id="${p.id}">Log payment</button>`}
+            <button class="btn ghost small" data-act="remind" data-id="${p.id}">Remind</button>
+            <button class="btn ghost small" data-act="renewP" data-id="${p.id}">Renewed</button>`:""}
+          ${p.status==="pending"?`<button class="btn accent small" data-act="review" data-id="${p.id}">Review claim</button>`:""}
+          ${isAvail?`<button class="btn ghost small" data-act="assign" data-id="${p.id}">Assign customer</button>`:`
+            <button class="icon-btn" data-act="editP" data-id="${p.id}">✎ Edit</button>
+            <button class="icon-btn" data-act="release" data-id="${p.id}">Release</button>`}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  return alertsHTML()+statsHTML()+`
+    <div class="section-head"><h2>Profiles</h2><span class="count">${list.length} shown</span>
+      <div class="filters">
+        <input class="search" id="psearch" placeholder="Search customer, contact, service…" value="${esc(searchQ)}">
+        ${filters.map(([k,l])=>`<button class="chipf ${pfilter===k?"sel":""}" data-filter="${k}">${l}</button>`).join("")}
+        <button class="btn small" data-act="addP">+ Add profile</button>
+      </div>
+    </div>
+    <div class="plist">${rows||`<div class="empty"><h3>No profiles here</h3><p>Add an account first — seats are created automatically.</p></div>`}</div>`;
+}
+
+/* ---------------- admin: accounts ---------------- */
+function viewAdminAccounts(){
+  const cards = state.accounts.map(acc=>{
+    const seats=seatsOf(acc.id);
+    const dots=seats.map(s=>`<span class="seat ${s.status==="active"?"filled":""} ${s.status==="pending"?"pending":""}" style="${s.status==="active"?`background:${esc(acc.color)}`:""}" title="${esc(s.label)} — ${s.status}"></span>`).join("");
+    const used=seats.filter(s=>s.status!=="available").length;
+    return `<div class="card">
+      <div class="spine" style="background:${esc(acc.color)}"></div>
+      <div class="card-body">
+        <div class="card-top"><h3>${esc(acc.name)}</h3>${dueBadge(acc.due_date)}</div>
+        <div class="cred">
+          <div class="row"><span class="k">Email</span><span class="v">${esc(acc.account_email||"—")}</span></div>
+          <div class="row"><span class="k">Password</span><span class="v">${esc(acc.account_password||"—")}</span></div>
+        </div>
+        <div class="card-meta">
+          <span>Cost <b>${money(acc.cost)}</b>/${acc.cycle==="yearly"?"yr":"mo"}</span>
+          <span>Seat price <b>${money(acc.seat_price)}</b></span>
+          <span>Renews <b>${acc.due_date?esc(acc.due_date):"—"}</b></span>
+        </div>
+        <div class="seats">${dots}<span class="seat-label">${used}/${seats.length} in use</span></div>
+        ${acc.notes?`<div style="font-size:12.5px;color:var(--sub)">${esc(acc.notes)}</div>`:""}
+        <div class="card-actions">
+          <button class="btn ghost small" data-act="editAcc" data-id="${acc.id}">Edit</button>
+          <button class="btn ghost small" data-act="renewAcc" data-id="${acc.id}">Mark renewed</button>
+          <button class="icon-btn" style="margin-left:auto" data-act="delAcc" data-id="${acc.id}">Delete</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  return `<div class="section-head"><h2>Accounts</h2><span class="count">${state.accounts.length} services</span>
+      <div class="filters"><button class="btn" data-act="addAcc">+ Add account</button></div></div>
+    <div class="grid">${cards||`<div class="empty" style="grid-column:1/-1"><h3>No accounts yet</h3><p>Add your first premium account — Netflix, Spotify, Canva Pro…</p></div>`}</div>`;
+}
+
+/* ---------------- admin: money ---------------- */
+function viewMoney(){
+  const months = lastMonths(6);
+  const labels = months.map(monthLabel);
+  const earnedM = months.map(k=>state.payments.filter(p=>monthKey(p.date)===k).reduce((a,p)=>a+Number(p.amount||0),0));
+  const costNow = state.accounts.reduce((a,s)=>a+monthly(s.cost,s.cycle),0);
+  const costM = months.map(()=>costNow);
+  const chart = barChart(labels,[{name:"Collected",color:"#5E7A54",values:earnedM},{name:"Cost (current/mo)",color:"#D8CBB2",values:costM}]);
+
+  const commRows = state.resellers.map(r=>{
+    const pays = state.payments.filter(p=>p.reseller===r.name);
+    const total = pays.reduce((a,p)=>a+Number(p.amount||0),0);
+    const comm = total * Number(r.commission_pct||0)/100;
+    const thisM = pays.filter(p=>monthKey(p.date)===monthKey(todayStr())).reduce((a,p)=>a+Number(p.amount||0),0);
+    return `<div class="lrow"><span class="l-main">${esc(r.name)}</span>
+      <span class="l-sub">${r.commission_pct||0}% commission · ${money(thisM)} collected this month</span>
+      <span class="l-amt">owes you ${money(total-comm)} · keeps ${money(comm)}</span></div>`;
+  }).join("");
+
+  const pays = state.payments.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,50);
+  const payRows = pays.map(p=>`
+    <div class="lrow">
+      <span class="l-main">${esc(p.customer||"—")}</span>
+      <span class="l-sub">${esc(p.service||"")} · ${esc(p.method||"")}${p.reseller?` · via ${esc(p.reseller)}`:""}${p.note?` · ${esc(p.note)}`:""}</span>
+      <span class="l-amt">${money(p.amount)}</span>
+      <span class="l-time">${esc(p.date)}</span>
+    </div>`).join("");
+
+  return `<div class="section-head"><h2>Money</h2></div>
+    <div class="panel"><h3>Collected vs cost — last 6 months</h3>${chart}
+      <div class="sub-note">Collected = payments you logged. Cost line uses your current monthly commitments as an approximation.</div></div>
+    <div class="panel"><h3>Reseller commissions — all time</h3>${commRows||`<div class="alert-none">No resellers yet — add them in Manage.</div>`}</div>
+    <div class="panel"><h3>Payment history <span style="font-size:12px;color:var(--sub)">(latest 50)</span></h3>${payRows||`<div class="alert-none">No payments logged yet. Use “Log payment” on an active profile.</div>`}</div>`;
+}
+
+/* ---------------- admin: manage ---------------- */
+function viewManage(){
+  const rRows = state.resellers.map(r=>`
+    <div class="lrow">
+      <span class="l-main">${esc(r.name)}</span>
+      <span class="l-sub">PIN ${esc(r.pin)} · ${r.commission_pct||0}% commission ${r.active===false?`· <span class="badge bad">deactivated</span>`:""}</span>
+      <span class="l-amt">
+        <button class="icon-btn" data-act="editReseller" data-id="${r.id}">✎ Edit</button>
+        <button class="icon-btn" data-act="toggleReseller" data-id="${r.id}">${r.active===false?"Reactivate":"Deactivate"}</button>
+      </span>
+    </div>`).join("");
+  const acts = state.activity.slice().sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,100);
+  const aRows = acts.map(a=>`
+    <div class="lrow"><span class="l-main" style="min-width:70px">${esc(a.actor)}</span>
+      <span class="l-sub" style="flex:1">${esc(a.action)}</span>
+      <span class="l-time">${esc(String(a.at).slice(0,16).replace("T"," "))}</span></div>`).join("");
+  const arch = state.archive.slice().sort((a,b)=>String(b.released_at).localeCompare(String(a.released_at)));
+  const archRows = arch.map(x=>`
+    <div class="lrow"><span class="l-main">${esc(x.customer||"—")}</span>
+      <span class="l-sub">${esc(x.service||"")} · ${money(x.price)} · via ${esc(x.claimed_by||"—")}${x.contact?` · ${esc(x.contact)}`:""}</span>
+      <span class="l-time">${esc(x.claimed_at||"?")} → ${esc(x.released_at||"?")}</span></div>`).join("");
+  return `<div class="section-head"><h2>Resellers</h2>
+      <div class="filters"><button class="btn small" data-act="addReseller">+ Add reseller</button></div></div>
+    <div class="panel">${rRows||`<div class="alert-none">No resellers yet. Add Joi here — she'll log in with the PIN you set.</div>`}</div>
+    <div class="section-head"><h2>Activity log</h2><span class="count">latest 100</span></div>
+    <div class="panel">${aRows||`<div class="alert-none">Nothing yet — actions will appear here.</div>`}</div>
+    <div class="section-head"><h2>Archive</h2><span class="count">${arch.length} past customers</span></div>
+    <div class="panel">${archRows||`<div class="alert-none">Released profiles keep their history here.</div>`}</div>`;
+}
+
+/* ---------------- reseller: shop ---------------- */
+function viewShop(){
+  const groups={};
+  for(const acc of state.accounts){
+    const avail=seatsOf(acc.id).filter(s=>s.status==="available").length;
+    if(!groups[acc.name]) groups[acc.name]={name:acc.name,color:acc.color,price:acc.seat_price,avail:0};
+    groups[acc.name].avail+=avail;
+    groups[acc.name].price=acc.seat_price;
+  }
+  const cards=Object.values(groups).map(g=>`
+    <div class="card shop-card">
+      <div class="spine" style="background:${esc(g.color)}"></div>
+      <div class="card-body">
+        <div class="card-top"><h3>${esc(g.name)}</h3></div>
+        <div class="price">${money(g.price)} <small>/ month per profile</small></div>
+        <div class="avail">${g.avail>0?`${g.avail} profile${g.avail===1?"":"s"} available`:"Sold out — ask Yuri to restock"}</div>
+        <div class="card-actions">
+          <button class="btn accent" data-act="claim" data-name="${esc(g.name)}" ${g.avail?"":"disabled style='opacity:.45;cursor:not-allowed'"}>Get an account</button>
+        </div>
+      </div>
+    </div>`).join("");
+  return `<div class="section-head"><h2>Available services</h2></div>
+    <div class="note">Tap <b>Get an account</b>, attach the payment screenshot (or note how it was settled with Yuri), and the login details unlock right after — marked <i>pending</i> until Yuri verifies.</div>
+    <div class="grid">${cards||`<div class="empty" style="grid-column:1/-1"><h3>Nothing in stock</h3><p>Yuri hasn't added any accounts yet.</p></div>`}</div>`;
+}
+
+/* ---------------- reseller: mine ---------------- */
+function viewMine(){
+  const mine = state.profiles.filter(p=>p.claimed_by===(me?me.name:"") && p.status!=="available")
+    .filter(p=>profileMatches(p,mineQ))
+    .sort((a,b)=>(daysUntil(a.due_date)??9999)-(daysUntil(b.due_date)??9999));
+  const cards = mine.map(p=>{
+    const a=accountOf(p);
+    return `<div class="card">
+      <div class="spine" style="background:${esc(a?a.color:"#ccc")}"></div>
+      <div class="card-body">
+        <div class="card-top"><h3>${esc(a?a.name:"?")}</h3>${p.status==="pending"?statusBadge(p):dueBadge(p.due_date)}</div>
+        <div class="cred">
+          <div class="row"><span class="k">Email</span><span class="v">${esc(a?a.account_email:"—")}</span></div>
+          <div class="row"><span class="k">Password</span><span class="v">${esc(a?a.account_password:"—")}</span></div>
+          <div class="row"><span class="k">Profile</span><span class="v">${esc(p.label)}${p.pin?` · PIN ${esc(p.pin)}`:""}</span></div>
+        </div>
+        <div class="card-meta">
+          <span>Customer <b style="font-family:'Karla'">${esc(p.customer||"—")}</b></span>
+          ${p.contact?`<span>Contact <b style="font-family:'Karla'">${esc(p.contact)}</b></span>`:""}
+          <span>Price <b>${money(p.price)}</b>/mo</span>
+          <span>Due <b>${p.due_date?esc(p.due_date):"pending"}</b></span>
+        </div>
+        ${p.proof_image?`<img class="proof-thumb" src="${p.proof_image}" alt="Payment proof">`:""}
+        ${p.proof_note?`<div style="font-size:12.5px;color:var(--sub)">“${esc(p.proof_note)}”</div>`:""}
+        <div class="card-actions">
+          ${p.status==="active"?`<button class="btn ghost small" data-act="remind" data-id="${p.id}">Remind customer</button>`:""}
+          <button class="btn ghost small" data-act="editProof" data-id="${p.id}">Update proof</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  return `<div class="section-head"><h2>My accounts</h2><span class="count">${mine.length} claimed</span>
+      <div class="filters"><input class="search" id="msearch" placeholder="Search customer, service…" value="${esc(mineQ)}"></div></div>
+    <div class="grid">${cards||`<div class="empty" style="grid-column:1/-1"><h3>Nothing here</h3><p>${mineQ?"No matches for that search.":"Head to “Get an account” to claim your first profile."}</p></div>`}</div>`;
+}
+
+/* ---------------- reseller: earnings ---------------- */
+function viewEarnings(){
+  const name = me?me.name:"";
+  const pct = Number((me && me.commission_pct) || 0);
+  const months = lastMonths(6);
+  const myPays = state.payments.filter(p=>p.reseller===name);
+  const collM = months.map(k=>myPays.filter(p=>monthKey(p.date)===k).reduce((a,p)=>a+Number(p.amount||0),0));
+  const commM = collM.map(v=>v*pct/100);
+  const totalColl = myPays.reduce((a,p)=>a+Number(p.amount||0),0);
+  const totalComm = totalColl*pct/100;
+  const active = state.profiles.filter(p=>p.claimed_by===name&&p.status==="active").length;
+  const chart = barChart(months.map(monthLabel),[{name:"Sales collected",color:"#D8CBB2",values:collM},{name:"My commission",color:"#8A5A33",values:commM}]);
+  return `<div class="section-head"><h2>My earnings</h2></div>
+    <div class="stats">
+      <div class="stat"><div class="label">Commission rate</div><div class="value">${pct}%</div><div class="hint">set by Yuri</div></div>
+      <div class="stat"><div class="label">Sales — all time</div><div class="value">${money(totalColl)}</div><div class="hint">verified payments</div></div>
+      <div class="stat"><div class="label">My commission</div><div class="value ok">${money(totalComm)}</div><div class="hint">all time</div></div>
+      <div class="stat"><div class="label">Active profiles</div><div class="value">${active}</div><div class="hint">under my name</div></div>
+    </div>
+    <div class="panel"><h3>Last 6 months</h3>${chart}
+      <div class="sub-note">Only payments Yuri has verified and logged appear here.</div></div>`;
+}
+
+/* ---------------- calendar (admin) ---------------- */
+function viewCalendar(){
+  return `<div class="cal-head">
+      <h2 id="calTitle"></h2>
+      <div class="cal-nav">
+        <button class="btn ghost small" id="calPrev" aria-label="Previous month">←</button>
+        <button class="btn ghost small" id="calToday">Today</button>
+        <button class="btn ghost small" id="calNext" aria-label="Next month">→</button>
+      </div>
+      <div class="cal-legend"><span><span class="lg"></span>Profile renewal</span><span><span class="lg outline"></span>Account renewal</span></div>
+    </div>
+    <div class="cal" id="calGrid"></div>`;
+}
+function drawCalendar(){
+  const y=calCursor.getFullYear(), m=calCursor.getMonth();
+  document.getElementById("calTitle").textContent = calCursor.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+  const gridStart=new Date(y,m,1-new Date(y,m,1).getDay());
+  const cells=[];
+  ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>cells.push(`<div class="dow">${d}</div>`));
+  const today=todayStr();
+  for(let i=0;i<42;i++){
+    const d=new Date(gridStart); d.setDate(gridStart.getDate()+i);
+    const ds=dstr(d), dim=d.getMonth()!==m;
+    const pchips=state.profiles.filter(p=>p.status==="active"&&p.due_date===ds).map(p=>{
+      const a=accountOf(p);
+      return `<button class="cal-chip" style="background:${esc(a?a.color:"#999")}" data-act="editP" data-id="${p.id}" title="${esc(p.customer)} — ${esc(a?a.name:"?")}">${esc(p.customer||p.label)} <small>· ${esc(a?a.name:"")}</small></button>`;}).join("");
+    const achips=state.accounts.filter(a=>a.due_date===ds).map(a=>
+      `<button class="cal-chip acct" data-act="editAcc" data-id="${a.id}" title="${esc(a.name)} account renews">${esc(a.name)} <small>· acct</small></button>`).join("");
+    cells.push(`<div class="day ${dim?"dim":""} ${ds===today?"today":""}"><span class="num">${d.getDate()}</span>${pchips}${achips}</div>`);
+  }
+  document.getElementById("calGrid").innerHTML=cells.join("");
+  document.getElementById("calPrev").onclick=()=>{calCursor=new Date(y,m-1,1);drawCalendar();};
+  document.getElementById("calNext").onclick=()=>{calCursor=new Date(y,m+1,1);drawCalendar();};
+  document.getElementById("calToday").onclick=()=>{calCursor=startOfMonth(new Date());drawCalendar();};
+}
+
+/* ---------------- modals ---------------- */
+function closeModal(){ document.getElementById("modalRoot").innerHTML=""; }
+
+function accountModal(acc){
+  const isEdit=!!acc;
+  const a=acc||{name:"",account_email:"",account_password:"",cost:"",cycle:"monthly",due_date:todayStr(),slots:5,seat_price:"",color:PALETTE[state.accounts.length%PALETTE.length],notes:""};
+  document.getElementById("modalRoot").innerHTML=`
+  <div class="overlay" data-close="1"><div class="modal" role="dialog" aria-modal="true">
+    <h2>${isEdit?"Edit account":"Add account"}</h2>
+    <div class="field"><label>Service name</label><input id="a-name" placeholder="Netflix, Spotify, Canva Pro…" value="${esc(a.name)}"></div>
+    <div class="field-row">
+      <div class="field"><label>Account email</label><input id="a-email" value="${esc(a.account_email)}"></div>
+      <div class="field"><label>Account password</label><input id="a-pass" value="${esc(a.account_password)}"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Cost you pay (${CONFIG.CURRENCY})</label><input id="a-cost" type="number" min="0" step="0.01" value="${esc(a.cost)}"></div>
+      <div class="field"><label>Billing cycle</label><select id="a-cycle">
+        <option value="monthly" ${a.cycle==="monthly"?"selected":""}>Monthly</option>
+        <option value="yearly" ${a.cycle==="yearly"?"selected":""}>Yearly</option></select></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Account renews on</label><input id="a-due" type="date" value="${esc(a.due_date||"")}"></div>
+      <div class="field"><label>Profile slots</label><input id="a-slots" type="number" min="1" max="50" value="${esc(a.slots)}"></div>
+    </div>
+    <div class="field"><label>Selling price per profile (${CONFIG.CURRENCY}/mo)</label><input id="a-seatprice" type="number" min="0" step="0.01" value="${esc(a.seat_price)}"></div>
+    <div class="field"><label>Color tag</label><div class="swatches">${PALETTE.map(c=>`<button class="swatch-btn ${c===a.color?"sel":""}" data-color="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join("")}</div></div>
+    <div class="field"><label>Notes (optional)</label><textarea id="a-notes" rows="2">${esc(a.notes||"")}</textarea></div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="1">Cancel</button>
+      <button class="btn" id="saveAcc">${isEdit?"Save changes":"Add account"}</button>
+    </div>
+  </div></div>`;
+  let color=a.color;
+  document.querySelectorAll(".swatch-btn").forEach(b=>b.onclick=()=>{color=b.dataset.color;document.querySelectorAll(".swatch-btn").forEach(x=>x.classList.toggle("sel",x===b));});
+  document.getElementById("saveAcc").onclick=async()=>{
+    const name=document.getElementById("a-name").value.trim();
+    if(!name){toast("Give the account a service name");return;}
+    const payload={name,account_email:document.getElementById("a-email").value.trim(),
+      account_password:document.getElementById("a-pass").value,
+      cost:Number(document.getElementById("a-cost").value||0),
+      cycle:document.getElementById("a-cycle").value,
+      due_date:document.getElementById("a-due").value||null,
+      slots:Number(document.getElementById("a-slots").value||1),
+      seat_price:Number(document.getElementById("a-seatprice").value||0),
+      color,notes:document.getElementById("a-notes").value.trim()};
+    try{
+      let saved;
+      if(isEdit){saved={...acc,...payload};await db.update("accounts",saved);}
+      else saved=await db.add("accounts",payload);
+      await syncSeats(saved);
+      logAct(`${isEdit?"edited":"added"} account ${name}`);
+      closeModal();render();toast(isEdit?"Saved":"Account added");
+    }catch(e){toast("Save failed: "+(e.message||e));}
+  };
+}
+
+/* admin: edit / assign a profile (existing seat) */
+function profileModal(p,assignMode){
+  const a=accountOf(p);
+  document.getElementById("modalRoot").innerHTML=`
+  <div class="overlay" data-close="1"><div class="modal" role="dialog" aria-modal="true">
+    <h2>${assignMode?"Assign customer":"Edit profile"} <span class="sub">· ${esc(a?a.name:"?")} · ${esc(p.label)}</span></h2>
+    <div class="field"><label>Customer name</label><input id="p-cust" value="${esc(p.customer||"")}" placeholder="Who's using this profile?"></div>
+    <div class="field"><label>Contact (Messenger / phone)</label><input id="p-contact" value="${esc(p.contact||"")}" placeholder="m.me/… or 09XX…"></div>
+    <div class="field-row3">
+      <div class="field"><label>Price (${CONFIG.CURRENCY}/mo)</label><input id="p-price" type="number" min="0" step="0.01" value="${esc(p.price)}"></div>
+      <div class="field"><label>Due date</label><input id="p-due" type="date" value="${esc(p.due_date||bumpCycle(todayStr(),"monthly"))}"></div>
+      <div class="field"><label>Profile PIN</label><input id="p-pin" value="${esc(p.pin||"")}" placeholder="e.g. 1234"></div>
+    </div>
+    <div class="field check-row"><input id="p-paid" type="checkbox" ${p.paid?"checked":""}><label for="p-paid">Paid for the current cycle</label></div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="1">Cancel</button>
+      <button class="btn" id="saveP">${assignMode?"Assign":"Save changes"}</button>
+    </div>
+  </div></div>`;
+  document.getElementById("saveP").onclick=async()=>{
+    const customer=document.getElementById("p-cust").value.trim();
+    if(!customer){toast("Add a customer name");return;}
+    const upd={...p,customer,
+      contact:document.getElementById("p-contact").value.trim(),
+      pin:document.getElementById("p-pin").value.trim(),
+      price:Number(document.getElementById("p-price").value||0),
+      due_date:document.getElementById("p-due").value||null,
+      paid:document.getElementById("p-paid").checked,
+      status:"active",
+      claimed_by:p.claimed_by||"Admin",
+      claimed_at:p.claimed_at||todayStr()};
+    try{
+      await db.update("profiles",upd);
+      logAct(`${assignMode?"assigned":"edited"} profile for ${customer} (${a?a.name:"?"})`);
+      closeModal();render();toast("Saved");
+    }catch(e){toast("Save failed: "+(e.message||e));}
+  };
+}
+
+/* admin: add a brand-new profile seat */
+function addProfileModal(){
+  if(!state.accounts.length){toast("Add an account first");return;}
+  document.getElementById("modalRoot").innerHTML=`
+  <div class="overlay" data-close="1"><div class="modal" role="dialog" aria-modal="true">
+    <h2>Add profile</h2>
+    <div class="field"><label>Account</label><select id="np-acc">${state.accounts.map(a=>`<option value="${a.id}">${esc(a.name)} — ${esc(a.account_email||"")}</option>`).join("")}</select></div>
+    <div class="note">Leave the customer blank to add an open seat, or fill it in to assign right away. This also raises the account's slot count by one.</div>
+    <div class="field"><label>Customer name (optional)</label><input id="np-cust" placeholder="Blank = open seat"></div>
+    <div class="field"><label>Contact</label><input id="np-contact" placeholder="m.me/… or 09XX…"></div>
+    <div class="field-row3">
+      <div class="field"><label>Price (${CONFIG.CURRENCY}/mo)</label><input id="np-price" type="number" min="0" step="0.01"></div>
+      <div class="field"><label>Due date</label><input id="np-due" type="date" value="${bumpCycle(todayStr(),"monthly")}"></div>
+      <div class="field"><label>Profile PIN</label><input id="np-pin" placeholder="optional"></div>
+    </div>
+    <div class="field check-row"><input id="np-paid" type="checkbox"><label for="np-paid">Paid for the current cycle</label></div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="1">Cancel</button>
+      <button class="btn" id="saveNP">Add profile</button>
+    </div>
+  </div></div>`;
+  const accSel=document.getElementById("np-acc");
+  const priceIn=document.getElementById("np-price");
+  const syncPrice=()=>{const a=state.accounts.find(x=>x.id===accSel.value); if(a&&!priceIn.value)priceIn.value=a.seat_price;};
+  accSel.onchange=syncPrice; syncPrice();
+  document.getElementById("saveNP").onclick=async()=>{
+    const acc=state.accounts.find(x=>x.id===accSel.value);
+    if(!acc){toast("Pick an account");return;}
+    const customer=document.getElementById("np-cust").value.trim();
+    const seatN=seatsOf(acc.id).length+1;
+    const row={account_id:acc.id,label:"Slot "+seatN,
+      status:customer?"active":"available",
+      customer,contact:document.getElementById("np-contact").value.trim(),
+      pin:document.getElementById("np-pin").value.trim(),
+      price:Number(priceIn.value||acc.seat_price||0),
+      due_date:customer?(document.getElementById("np-due").value||null):null,
+      paid:customer?document.getElementById("np-paid").checked:false,
+      claimed_by:customer?"Admin":"",proof_note:"",proof_image:"",
+      claimed_at:customer?todayStr():null};
+    try{
+      await db.add("profiles",row);
+      await db.update("accounts",{...acc,slots:Number(acc.slots||0)+1});
+      logAct(`added a profile on ${acc.name}${customer?` for ${customer}`:" (open seat)"}`);
+      closeModal();render();toast("Profile added");
+    }catch(e){toast("Failed: "+(e.message||e));}
+  };
+}
+
+/* admin: log a payment for a profile */
+function paymentModal(p){
+  const a=accountOf(p);
+  document.getElementById("modalRoot").innerHTML=`
+  <div class="overlay" data-close="1"><div class="modal" role="dialog" aria-modal="true">
+    <h2>Log payment <span class="sub">· ${esc(p.customer||"—")} · ${esc(a?a.name:"?")}</span></h2>
+    <div class="field-row3">
+      <div class="field"><label>Amount (${CONFIG.CURRENCY})</label><input id="pay-amt" type="number" min="0" step="0.01" value="${esc(p.price)}"></div>
+      <div class="field"><label>Method</label><select id="pay-method">${METHODS.map(m=>`<option>${m}</option>`).join("")}</select></div>
+      <div class="field"><label>Date</label><input id="pay-date" type="date" value="${todayStr()}"></div>
+    </div>
+    <div class="field"><label>Note / reference (optional)</label><input id="pay-note" placeholder="GCash ref no., etc."></div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="1">Cancel</button>
+      <button class="btn accent" id="savePay">Log & mark paid</button>
+    </div>
+  </div></div>`;
+  document.getElementById("savePay").onclick=async()=>{
+    try{
+      await db.add("payments",{profile_id:p.id,account_id:p.account_id,
+        service:a?a.name:"",customer:p.customer,reseller:p.claimed_by==="Admin"?"":p.claimed_by,
+        amount:Number(document.getElementById("pay-amt").value||0),
+        method:document.getElementById("pay-method").value,
+        date:document.getElementById("pay-date").value||todayStr(),
+        note:document.getElementById("pay-note").value.trim()});
+      await db.update("profiles",{...p,paid:true});
+      logAct(`logged payment ${money(document.getElementById("pay-amt").value)} from ${p.customer} (${a?a.name:"?"})`);
+      closeModal();render();toast("Payment logged");
+    }catch(e){toast("Failed: "+(e.message||e));}
+  };
+}
+
+/* admin: review pending claim */
+function reviewModal(p){
+  const a=accountOf(p);
+  document.getElementById("modalRoot").innerHTML=`
+  <div class="overlay" data-close="1"><div class="modal" role="dialog" aria-modal="true">
+    <h2>Review claim <span class="sub">· ${esc(a?a.name:"?")} · ${esc(p.label)}</span></h2>
+    <div class="note">Claimed by <b>${esc(p.claimed_by)}</b> on ${esc(p.claimed_at||"—")} for customer <b>${esc(p.customer||"(no name)")}</b>${p.contact?` (${esc(p.contact)})`:""} at ${money(p.price)}/mo.</div>
+    ${p.proof_note?`<div class="field"><label>Message</label><div>“${esc(p.proof_note)}”</div></div>`:""}
+    ${p.proof_image?`<div class="field"><label>Payment screenshot</label><div class="proof-view"><img src="${p.proof_image}" alt="Payment proof"></div></div>`:`<div class="note">No screenshot attached — check your chat with ${esc(p.claimed_by)}.</div>`}
+    <div class="field-row">
+      <div class="field"><label>Payment method</label><select id="r-method">${METHODS.map(m=>`<option>${m}</option>`).join("")}</select></div>
+      <div class="field"><label>Customer due date</label><input id="r-due" type="date" value="${esc(p.due_date||bumpCycle(todayStr(),"monthly"))}"></div>
+    </div>
+    <div class="field check-row"><input id="r-log" type="checkbox" checked><label for="r-log">Log ${money(p.price)} as a payment</label></div>
+    <div class="modal-actions">
+      <button class="btn danger" id="rejectP">Reject & free the seat</button>
+      <button class="btn accent" id="verifyP">Verify payment</button>
+    </div>
+  </div></div>`;
+  document.getElementById("verifyP").onclick=async()=>{
+    try{
+      const due=document.getElementById("r-due").value||bumpCycle(todayStr(),"monthly");
+      await db.update("profiles",{...p,status:"active",paid:true,due_date:due});
+      if(document.getElementById("r-log").checked){
+        await db.add("payments",{profile_id:p.id,account_id:p.account_id,service:a?a.name:"",
+          customer:p.customer,reseller:p.claimed_by,amount:Number(p.price||0),
+          method:document.getElementById("r-method").value,date:todayStr(),note:"claim verified"});
+      }
+      logAct(`verified ${p.claimed_by}'s claim for ${p.customer} (${a?a.name:"?"})`);
+      closeModal();render();toast("Verified — profile is now active");
+    }catch(e){toast("Failed: "+(e.message||e));}
+  };
+  document.getElementById("rejectP").onclick=async()=>{
+    if(!confirm("Reject this claim and return the seat to stock?"))return;
+    try{
+      await db.update("profiles",{...p,status:"available",customer:"",contact:"",claimed_by:"",proof_note:"",proof_image:"",claimed_at:null,due_date:null,paid:false});
+      logAct(`rejected ${p.claimed_by}'s claim for ${p.customer||"(no name)"} (${a?a.name:"?"})`);
+      closeModal();render();toast("Claim rejected — seat is available again");
+    }catch(e){toast("Failed: "+(e.message||e));}
+  };
+}
+
+/* reminder message generator (admin + reseller) */
+function remindModal(p){
+  const a=accountOf(p);
+  const msg=`Hi ${p.customer||"there"}! 👋 Friendly reminder — your ${a?a.name:""} profile renews on ${niceDate(p.due_date)} (${money(p.price)}).\n\nYou can pay via:\n• GCash ${CONFIG.PAY_GCASH}\n• Maya ${CONFIG.PAY_MAYA}\n\nJust send the screenshot once done. Thank you! 💛 — Yuri Premiums`;
+  document.getElementById("modalRoot").innerHTML=`
+  <div class="overlay" data-close="1"><div class="modal" role="dialog" aria-modal="true">
+    <h2>Reminder message <span class="sub">· ${esc(p.customer||"—")}${p.contact?` · ${esc(p.contact)}`:""}</span></h2>
+    <div class="field"><label>Edit if you like, then copy</label><textarea id="rem-msg" rows="8">${esc(msg)}</textarea></div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="1">Close</button>
+      <button class="btn accent" id="copyRem">Copy message</button>
+    </div>
+  </div></div>`;
+  document.getElementById("copyRem").onclick=async()=>{
+    const ok=await copyText(document.getElementById("rem-msg").value);
+    toast(ok?"Copied — paste it in Messenger":"Couldn't copy — select and copy manually");
+  };
+}
+
+/* reseller: claim flow */
+function claimModal(serviceName){
+  const seat=state.profiles.find(p=>{const a=accountOf(p);return a&&a.name===serviceName&&p.status==="available";});
+  if(!seat){toast("Just sold out — refresh");return;}
+  const acc=accountOf(seat);
+  document.getElementById("modalRoot").innerHTML=`
+  <div class="overlay" data-close="1"><div class="modal" role="dialog" aria-modal="true">
+    <h2>Get ${esc(acc.name)} <span class="sub">· ${money(acc.seat_price)}/mo</span></h2>
+    <div class="note">Attach the payment screenshot, or describe how it was settled (GCash ref no., cash, chat with Yuri). The login unlocks as soon as you submit — Yuri verifies after.</div>
+    <div class="field"><label>Customer name</label><input id="c-cust" placeholder="Who is this profile for?"></div>
+    <div class="field"><label>Customer contact (Messenger / phone)</label><input id="c-contact" placeholder="m.me/… or 09XX…"></div>
+    <div class="field"><label>Payment screenshot (optional)</label><input id="c-img" type="file" accept="image/*"></div>
+    <div class="field"><label>Message / reference</label><textarea id="c-note" rows="2" placeholder="e.g. GCash ₱149 sent 8:14 PM, ref 90211…"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="1">Cancel</button>
+      <button class="btn accent" id="submitClaim">Submit & show login</button>
+    </div>
+  </div></div>`;
+  document.getElementById("submitClaim").onclick=async()=>{
+    const customer=document.getElementById("c-cust").value.trim();
+    const note=document.getElementById("c-note").value.trim();
+    const file=document.getElementById("c-img").files[0];
+    if(!customer){toast("Add the customer's name");return;}
+    if(!note&&!file){toast("Attach a screenshot or describe the payment");return;}
+    let img="";
+    if(file){try{img=await shrinkImage(file);}catch(e){toast("Couldn't read that image — try another");return;}}
+    try{
+      await db.update("profiles",{...seat,status:"pending",customer,
+        contact:document.getElementById("c-contact").value.trim(),
+        claimed_by:me.name,proof_note:note,proof_image:img,claimed_at:todayStr(),
+        price:Number(acc.seat_price||0)});
+      logAct(`claimed a ${acc.name} seat for ${customer}`);
+      closeModal();view="mine";render();
+      toast("Claimed! Login details are in “My accounts”");
+    }catch(e){toast("Claim failed: "+(e.message||e));}
+  };
+}
+
+/* reseller: update proof */
+function proofModal(p){
+  const a=accountOf(p);
+  document.getElementById("modalRoot").innerHTML=`
+  <div class="overlay" data-close="1"><div class="modal" role="dialog" aria-modal="true">
+    <h2>Update proof <span class="sub">· ${esc(a?a.name:"?")}</span></h2>
+    <div class="field"><label>Payment screenshot</label><input id="c-img" type="file" accept="image/*"></div>
+    <div class="field"><label>Message / reference</label><textarea id="c-note" rows="2">${esc(p.proof_note||"")}</textarea></div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="1">Cancel</button>
+      <button class="btn accent" id="saveProof">Save</button>
+    </div>
+  </div></div>`;
+  document.getElementById("saveProof").onclick=async()=>{
+    const file=document.getElementById("c-img").files[0];
+    let img=p.proof_image||"";
+    if(file){try{img=await shrinkImage(file);}catch(e){toast("Couldn't read that image");return;}}
+    try{
+      await db.update("profiles",{...p,proof_note:document.getElementById("c-note").value.trim(),proof_image:img});
+      logAct(`updated proof for ${p.customer} (${a?a.name:"?"})`);
+      closeModal();render();toast("Proof updated");
+    }catch(e){toast("Save failed: "+(e.message||e));}
+  };
+}
+
+/* admin: reseller add/edit */
+function resellerModal(r){
+  const isEdit=!!r;
+  const x=r||{name:"",pin:"",commission_pct:0,active:true};
+  document.getElementById("modalRoot").innerHTML=`
+  <div class="overlay" data-close="1"><div class="modal" role="dialog" aria-modal="true">
+    <h2>${isEdit?"Edit reseller":"Add reseller"}</h2>
+    <div class="field"><label>Name</label><input id="rs-name" value="${esc(x.name)}" placeholder="Joi"></div>
+    <div class="field-row">
+      <div class="field"><label>Login PIN</label><input id="rs-pin" value="${esc(x.pin)}" placeholder="e.g. 1357"></div>
+      <div class="field"><label>Commission %</label><input id="rs-comm" type="number" min="0" max="100" step="0.5" value="${esc(x.commission_pct)}"></div>
+    </div>
+    <div class="note">They keep the commission % of every verified payment on their claims; the rest is owed to you. Shown in Money → Reseller commissions.</div>
+    <div class="modal-actions">
+      <button class="btn ghost" data-close="1">Cancel</button>
+      <button class="btn" id="saveRs">${isEdit?"Save":"Add reseller"}</button>
+    </div>
+  </div></div>`;
+  document.getElementById("saveRs").onclick=async()=>{
+    const name=document.getElementById("rs-name").value.trim();
+    const pin=document.getElementById("rs-pin").value.trim();
+    if(!name||!pin){toast("Name and PIN are both needed");return;}
+    if(pin===CONFIG.ADMIN_PIN){toast("That's the admin PIN — pick a different one");return;}
+    const dup=state.resellers.find(o=>o.pin===pin&&(!isEdit||o.id!==r.id));
+    if(dup){toast(`PIN already used by ${dup.name}`);return;}
+    const payload={name,pin,commission_pct:Number(document.getElementById("rs-comm").value||0),active:x.active!==false};
+    try{
+      if(isEdit)await db.update("resellers",{...r,...payload});
+      else await db.add("resellers",payload);
+      logAct(`${isEdit?"edited":"added"} reseller ${name}`);
+      closeModal();render();toast("Saved");
+    }catch(e){toast("Failed: "+(e.message||e));}
+  };
+}
+
+/* downscale screenshot */
+function shrinkImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("read"));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("decode"));
+      img.onload=()=>{
+        const MAX=900;let w=img.width,h=img.height;
+        if(Math.max(w,h)>MAX){const k=MAX/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}
+        const c=document.createElement("canvas");c.width=w;c.height=h;
+        c.getContext("2d").drawImage(img,0,0,w,h);
+        const out=c.toDataURL("image/jpeg",0.72);
+        if(out.length>700000)reject(new Error("Screenshot too large even after compression"));
+        else resolve(out);
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("input",(e)=>{
+  if(e.target.id==="psearch"){ searchQ=e.target.value; refreshListOnly("view-admin"); }
+  if(e.target.id==="msearch"){ mineQ=e.target.value; refreshListOnly("view-mine"); }
+});
+/* re-render without losing search focus */
+function refreshListOnly(){
+  const active=document.activeElement, id=active?active.id:null, pos=active?active.selectionStart:0;
+  render();
+  if(id){ const el=document.getElementById(id); if(el){ el.focus(); try{el.setSelectionRange(pos,pos);}catch(_){} } }
+}
+
+document.addEventListener("click", async (e)=>{
+  const closeEl=e.target.closest("[data-close]");
+  if(closeEl&&(e.target===closeEl||closeEl.tagName==="BUTTON")){closeModal();return;}
+  const nav=e.target.closest("[data-nav]");
+  if(nav){view=nav.dataset.nav;render();return;}
+  const filt=e.target.closest("[data-filter]");
+  if(filt){pfilter=filt.dataset.filter;render();return;}
+  const el=e.target.closest("[data-act]");
+  if(!el)return;
+  const{act,id,name}=el.dataset;
+
+  /* shared */
+  if(act==="remind"){
+    const p=state.profiles.find(x=>x.id===id);
+    if(p&&(role==="admin"||p.claimed_by===(me?me.name:""))) remindModal(p);
+    return;
+  }
+
+  if(role==="admin"){
+    if(act==="addAcc")accountModal(null);
+    if(act==="editAcc")accountModal(state.accounts.find(a=>a.id===id));
+    if(act==="delAcc"){
+      const a=state.accounts.find(x=>x.id===id);
+      if(a&&confirm(`Delete "${a.name}" and all its profiles?`)){
+        try{await deleteAccountCascade(id);logAct(`deleted account ${a.name}`);render();toast("Deleted");}catch(err){toast("Delete failed");}
+      }
+    }
+    if(act==="renewAcc"){
+      const a=state.accounts.find(x=>x.id===id);
+      if(a){try{await db.update("accounts",{...a,due_date:bumpCycle(a.due_date||todayStr(),a.cycle)});logAct(`marked ${a.name} account renewed`);render();toast("Account renewal moved forward");}catch(err){toast("Failed");}}
+    }
+    if(act==="addP")addProfileModal();
+    if(act==="assign"){const p=state.profiles.find(x=>x.id===id);if(p)profileModal(p,true);}
+    if(act==="editP"){const p=state.profiles.find(x=>x.id===id);if(p)profileModal(p,false);}
+    if(act==="review"){const p=state.profiles.find(x=>x.id===id);if(p)reviewModal(p);}
+    if(act==="logPay"){const p=state.profiles.find(x=>x.id===id);if(p)paymentModal(p);}
+    if(act==="unpay"){
+      const p=state.profiles.find(x=>x.id===id);
+      if(p&&confirm("Mark as unpaid for this cycle? (Logged payments stay in history)")){
+        try{await db.update("profiles",{...p,paid:false});render();}catch(err){toast("Failed");}
+      }
+    }
+    if(act==="renewP"){
+      const p=state.profiles.find(x=>x.id===id);
+      if(p){try{await db.update("profiles",{...p,due_date:bumpCycle(p.due_date||todayStr(),"monthly"),paid:false});logAct(`renewed ${p.customer}'s profile`);render();toast("Next due date set — marked unpaid for the new cycle");}catch(err){toast("Failed");}}
+    }
+    if(act==="release"){
+      const p=state.profiles.find(x=>x.id===id);
+      if(p&&confirm(`Release ${p.customer||p.label} back to available? Their history moves to the archive.`)){
+        const a=accountOf(p);
+        try{
+          await db.add("archive",{service:a?a.name:"",customer:p.customer,contact:p.contact||"",
+            price:Number(p.price||0),claimed_by:p.claimed_by,claimed_at:p.claimed_at,released_at:todayStr()});
+          await db.update("profiles",{...p,status:"available",customer:"",contact:"",pin:"",claimed_by:"",proof_note:"",proof_image:"",claimed_at:null,due_date:null,paid:false});
+          logAct(`released ${p.customer||p.label} (${a?a.name:"?"}) to archive`);
+          render();toast("Seat is available again — history archived");
+        }catch(err){toast("Failed");}
+      }
+    }
+    if(act==="addReseller")resellerModal(null);
+    if(act==="editReseller")resellerModal(state.resellers.find(r=>r.id===id));
+    if(act==="toggleReseller"){
+      const r=state.resellers.find(x=>x.id===id);
+      if(r){try{await db.update("resellers",{...r,active:r.active===false});logAct(`${r.active===false?"reactivated":"deactivated"} reseller ${r.name}`);render();}catch(err){toast("Failed");}}
+    }
+  }
+
+  if(role==="reseller"){
+    if(act==="claim")claimModal(name);
+    if(act==="editProof"){const p=state.profiles.find(x=>x.id===id);if(p&&p.claimed_by===me.name)proofModal(p);}
+  }
+});
+document.addEventListener("keydown",(e)=>{if(e.key==="Escape")closeModal();});
+
+/* ---------------- login ---------------- */
+let pickedRole="admin";
+document.querySelectorAll(".role-btn").forEach(b=>b.addEventListener("click",()=>{
+  pickedRole=b.dataset.role;
+  document.querySelectorAll(".role-btn").forEach(x=>x.classList.toggle("sel",x===b));
+}));
+function tryLogin(){
+  const pin=document.getElementById("pinInput").value;
+  const err=document.getElementById("loginErr");
+  if(pickedRole==="admin"){
+    if(pin!==CONFIG.ADMIN_PIN){err.textContent="Wrong PIN — try again";return;}
+    role="admin";me=null;
+  }else{
+    const r=state.resellers.find(x=>x.pin===pin&&x.active!==false);
+    if(!r){err.textContent=state.resellers.length?"Wrong PIN — ask Yuri":"No resellers set up yet — ask Yuri";return;}
+    role="reseller";me=r;
+  }
+  session("yp-sess",JSON.stringify({role,name:me?me.name:""}));
+  enterApp();
+}
+document.getElementById("loginBtn").addEventListener("click",tryLogin);
+document.getElementById("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin();});
+document.getElementById("logoutBtn").addEventListener("click",()=>{
+  clearSession();role=null;me=null;
+  document.getElementById("app").hidden=true;
+  document.getElementById("loginScreen").hidden=false;
+  document.getElementById("pinInput").value="";
+  document.getElementById("loginErr").textContent="";
+});
+function enterApp(){
+  document.getElementById("loginScreen").hidden=true;
+  document.getElementById("app").hidden=false;
+  view=role==="admin"?"profiles":"shop";
+  searchQ="";mineQ="";pfilter="all";
+  render();
+}
+
+/* ---------------- boot ---------------- */
+(async function init(){
+  if(CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY){
+    try{
+      await new Promise((res,rej)=>{
+        const s=document.createElement("script");
+        s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+        s.onload=res;s.onerror=()=>rej(new Error("cdn"));
+        document.head.appendChild(s);
+      });
+      supabase=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
+      db=supabaseAdapter;
+    }catch(e){toast("Cloud unavailable — using local storage");}
+  }
+  document.getElementById("storageBadge").textContent=db.name;
+  try{state=await db.load();}catch(e){toast("Load failed: "+(e.message||e));}
+  const saved=session("yp-sess");
+  if(saved){
+    try{
+      const s=JSON.parse(saved);
+      if(s.role==="admin"){role="admin";me=null;enterApp();}
+      else if(s.role==="reseller"){
+        const r=state.resellers.find(x=>x.name===s.name&&x.active!==false);
+        if(r){role="reseller";me=r;enterApp();}
+      }
+    }catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
